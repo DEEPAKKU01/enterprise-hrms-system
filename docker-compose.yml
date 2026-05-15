@@ -1,0 +1,26 @@
+services:
+ db:
+  image: mariadb:latest
+  container_name: MariaContainergit
+  environment:
+   MYSQL_ROOT_USERNAME: root
+   MYSQL_ROOT_PASSWORD: deep@2005
+   MYSQL_DATABASE: HRPMSS_DB
+  ports:
+   -  3306:3306
+  volumes:
+  -  C:/Users/dk472/OneDrive/Documents/Desktop/HRPMS-DB:/var/lib/mysql
+
+ app:
+  image: hrpmsimage
+  depends_on:
+   - db
+  build: .
+  ports:
+  -  8080:8080
+  environment:
+   SPRING_DATASOURCE_URL: jdbc:mariadb://db:3306/HRPMSS_DB
+   SPRING_DATASOURCE_USERNAME: root
+   SPRING_DATASOURCE_PASSWORD: deep@2005
+   
+  restart: always
